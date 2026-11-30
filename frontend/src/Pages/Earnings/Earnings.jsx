@@ -1,3 +1,15 @@
+/**
+ * ZayloPe Earnings Page (`/earnings`)
+ *
+ * ExtraPe-style 4-tab affiliate Profit Hub:
+ *  - Overview: wallet balance, payout threshold progress, KPI tiles, quick link converter, and partner stores.
+ *  - Make Link: dedicated profit link converter and session-local recent links list.
+ *  - Reports: payout cycle notice, filterable commission ledger, and CSV export.
+ *  - Refer & Earn: Affiliate ID card, referral link copy/share actions, and referral stats.
+ *
+ * Protected by `GET /auth/session`; fetches `/applicants/me/membership` and `/applicants/me/earnings`
+ * in parallel via `Promise.allSettled` so the page degrades gracefully if the earnings ledger is not synced yet.
+ */
 import { useEffect, useState, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
@@ -33,7 +45,10 @@ import './Earnings.css';
 
 // ─── Constants ───────────────────────────────────────────────────────────────
 
+// Stored in paise (100 paise = ₹1) to avoid floating-point rounding issues in currency math.
 const MIN_WITHDRAWAL_PAISE = 10000; // ₹100.00 minimum payout threshold
+
+// Featured partner stores shown on the Overview tab for one-click affiliate link copying.
 
 const PARTNER_STORES = [
   { id: 'flipkart', name: 'Flipkart',  category: 'Shopping',    rate: 'Up to 7%',   tag: 'Popular', url: 'https://www.flipkart.com' },
@@ -64,6 +79,7 @@ const HOW_IT_WORKS_STEPS = [
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
+/** Formats an integer paise amount as Indian Rupees (e.g. 10000 -> "₹100.00"). */
 function formatINR(paise) {
   if (paise == null) return '₹0.00';
   const rupees = Number(paise) / 100;
@@ -74,6 +90,7 @@ function formatINR(paise) {
   }).format(rupees);
 }
 
+/** Formats an ISO timestamp in IST (Asia/Kolkata) for display in the ledger and payout notice. */
 function formatDate(isoString) {
   if (!isoString) return '—';
   try {
@@ -88,6 +105,7 @@ function formatDate(isoString) {
   }
 }
 
+/** Maps backend transaction status codes to badge text and CSS modifier classes. */
 function statusLabel(status) {
   switch (status?.toUpperCase()) {
     case 'PENDING':   return { text: 'Pending',   cls: 'zp-earn-badge--pending' };
@@ -98,6 +116,10 @@ function statusLabel(status) {
   }
 }
 
+/**
+ * Builds a tracked ZayloPe profit link by routing the destination URL through `/register`
+ * with the member's `affiliateId` as `ref` and the encoded product URL as `target`.
+ */
 function buildProfitLink(rawUrl, affiliateId) {
   const clean = rawUrl.trim();
   if (!clean) return '';
@@ -183,6 +205,7 @@ export default function EarningsPage() {
   const [showWithdrawBox, setShowWithdrawBox] = useState(false);
 
   // ── Auth + data load ──────────────────────────────────────────────────────
+  // Pure async fetcher shared by mount and manual Retry; avoids calling setState synchronously inside useEffect.
   const fetchEarningsPayload = useCallback(async () => {
     const sessionRes = await API.get('/auth/session');
     const session = sessionRes?.data;
@@ -194,6 +217,7 @@ export default function EarningsPage() {
       return { redirect: '/register' };
     }
 
+    // Fetch membership and earnings independently so an unavailable earnings endpoint doesn't block the page.
     const [memberRes, earningsRes] = await Promise.allSettled([
       API.get('/applicants/me/membership'),
       API.get('/applicants/me/earnings'),
@@ -281,6 +305,7 @@ export default function EarningsPage() {
     });
   };
 
+  // Normalize pasted URLs (prepend https:// if omitted) and keep the 5 most recent links in session state.
   const handleConvertLink = (e) => {
     e.preventDefault();
     setConverterError('');
@@ -332,6 +357,7 @@ export default function EarningsPage() {
     navigate('/login', { replace: true });
   };
 
+  // Exports the currently filtered transaction rows as a client-side CSV download.
   const handleDownloadCsv = (rowsData) => {
     const rows = [
       ['Date', 'Description', 'Reference', 'Amount (INR)', 'Status'],

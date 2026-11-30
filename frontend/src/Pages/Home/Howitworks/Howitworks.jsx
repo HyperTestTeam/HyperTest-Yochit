@@ -4,8 +4,8 @@ import { currency, membershipBenefits } from '../benefits';
 import './Howitworks.css';
 
 const steps = [
-  ['join', 'Join ZayloPe', `${currency(membershipBenefits.fee)} Membership`, 'Complete registration and applicable verification, then activate your membership.'],
-  ['unlock', 'Unlock Benefits', 'Shopping Wallet + Coupons', `Access ${currency(membershipBenefits.wallet)} shopping wallet benefits and the proposed ${currency(membershipBenefits.coupons)} coupon allocation.`],
+  ['join', 'Join ZayloPe', `${currency(membershipBenefits.fee)} Lifetime Membership`, 'Complete registration and applicable verification, then activate your Lifetime Membership.'],
+  ['unlock', 'Unlock Benefits', 'Shopping Wallet + Discount Coupons', `Access ${currency(membershipBenefits.wallet)} shopping wallet benefits and ${currency(membershipBenefits.coupons)} in Discount Coupons.`],
   ['share', 'Share & Promote', 'Share Savings', 'Share eligible Zaylo products and coupons with friends and family.'],
   ['earn', 'Earn Commissions', 'Qualifying Orders', 'Earn commissions on qualifying referral purchases after applicable approval conditions.'],
 ];

@@ -11,8 +11,8 @@
 .zp-earn .zp-referral-art { display: block; width: min(100%, 280px); height: 160px; margin-inline: auto; overflow: visible; }
 .zp-earn .zp-referral-card h3 { margin: 0 0 10px; font-size: 20px; font-weight: 700; line-height: 1.35; }
 .zp-earn .zp-referral-card p { margin: 0; font-size: 15px; line-height: 1.7; color: var(--zp-text-secondary); }
-.zp-earn .zp-referral-connector { position: absolute; top: 113px; inset-inline-end: -24px; width: 24px; height: 12px; color: var(--zp-emerald); pointer-events: none; }
-.zp-referral-connector path { stroke-dasharray: 5 3; }
+.zp-earn .zp-referral-connector { position: absolute; top: 108px; inset-inline-end: -21px; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 24px; border-radius: 999px; background: #083d31; color: #d4f578; border: 2px solid #fff; box-shadow: 0 4px 10px #083d3124; pointer-events: none; z-index: 2; }
+.zp-earn .zp-referral-connector svg { width: 14px; height: 14px; }
 .zp-earn.has-entered .zp-referral-reveal { animation: zp-enter var(--zp-dur-card-enter, 420ms) var(--zp-ease) both; }
 .zp-earn.has-entered .zp-referral-step:nth-child(2) .zp-referral-reveal { animation-delay: 80ms; }
 .zp-earn.has-entered .zp-referral-step:nth-child(3) .zp-referral-reveal { animation-delay: 160ms; }

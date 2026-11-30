@@ -16,7 +16,7 @@ export default function HowToEarn() {
         <div className="zp-referral-visual"><div className="zp-referral-tilt"><ReferralIllustration kind={kind}/></div></div>
         <h3>{title}</h3><p>{copy}</p>
       </article></div>
-      {index < journey.length-1 && <svg className="zp-referral-connector" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h20m-5-4 5 4-5 4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>}
+      {index < journey.length-1 && <span className="zp-referral-connector" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"/></svg></span>}
     </li>)}</ol>
   </div></section>;
 }

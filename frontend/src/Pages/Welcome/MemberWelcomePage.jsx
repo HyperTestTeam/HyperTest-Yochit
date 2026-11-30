@@ -9,6 +9,7 @@ import {
   LogOut,
   Receipt,
   Sparkles,
+  Wallet,
 } from 'lucide-react';
 import API from '../../Services/api';
 import AuthLayout from '../../Components/Auth/AuthLayout';
@@ -303,6 +304,10 @@ export default function MemberWelcomePage() {
           )}
 
           {/* Footer Navigation Actions */}
+          <Link to="/earnings" className="zp-welcome-home-btn" data-testid="welcome-earnings-link">
+            <Wallet size={16} strokeWidth={2.1} aria-hidden="true" />
+            <span>Open My Earnings</span>
+          </Link>
           <button type="button" className="zp-welcome-home-btn" aria-controls="account-overview" aria-expanded={showDetails} onClick={() => setShowDetails(true)}>
             Continue to my account
           </button>

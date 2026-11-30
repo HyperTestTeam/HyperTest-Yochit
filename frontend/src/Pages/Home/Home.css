@@ -214,3 +214,96 @@
 .zp-earn.has-entered .zp-referral-step:nth-child(3) .zp-referral-reveal {animation-delay:240ms}
 .zp-earn.has-entered .zp-referral-step:last-child .zp-referral-reveal {animation-delay:360ms}
 
+
+/* ── Icon badges & Home FAQ ───────────────────────────────── */
+.zp-eyebrow-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #e6fbe0;
+  border: 1px solid #79b96c;
+  color: var(--zp-emerald, #008f63);
+}
+.zp-eyebrow-badge svg { width: 13px; height: 13px; }
+.zp-hero-copy > .zp-eyebrow > .zp-eyebrow-badge {
+  width: 24px;
+  height: 24px;
+  background: #e6fbe0;
+}
+
+.zp-eligibility-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #e6fbe0;
+  border: 1px solid #9fd395;
+  color: var(--zp-emerald, #008f63);
+  flex-shrink: 0;
+}
+.zp-eligibility-badge svg { width: 15px; height: 15px; }
+
+.zp-benefit-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.zp-benefit-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #e6fbe0;
+  border: 1px solid #9fd395;
+  color: var(--zp-forest, #083d31);
+  flex-shrink: 0;
+}
+.zp-benefit-chip svg { width: 14px; height: 14px; }
+
+.zp-faq { background: #fbfcf9; border-top: 1px solid var(--zp-border); }
+.zp-faq-list {
+  max-width: 820px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.zp-faq-item {
+  border: 1px solid var(--zp-border);
+  border-radius: 14px;
+  background: #ffffff;
+  padding: 14px 18px;
+}
+.zp-faq-q {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  font-family: Manrope, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--zp-forest, #083d31);
+}
+.zp-faq-q::-webkit-details-marker { display: none; }
+.zp-faq-q svg {
+  width: 17px;
+  height: 17px;
+  color: var(--zp-emerald, #008f63);
+  transition: transform 180ms ease;
+}
+.zp-faq-item[open] .zp-faq-q svg { transform: rotate(90deg); }
+.zp-faq-a {
+  margin: 10px 0 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--zp-text-secondary);
+}

@@ -84,7 +84,7 @@ function FinalMembershipCTA() {
         </svg>
       </div></div></div>
       <div className="zp-final-content"><span className="zp-eyebrow">Your Journey Starts Here</span><h2 id="final-title">Shop. Share. Grow.<br/><span>With ZayloPe.</span></h2><p className="zp-final-description">Ready to join? Explore membership details or get started.</p>
-        <ul className="zp-final-benefits">{[[benefits.fee, 'Membership'], [benefits.wallet, 'Shopping Wallet'], [benefits.coupons, 'Coupon Benefits']].map(([amount,label]) => <li key={label}><strong>{currency(amount)}</strong><span>{label}</span></li>)}</ul>
+        <ul className="zp-final-benefits">{[[benefits.fee, 'Lifetime Membership'], [benefits.wallet, 'Shopping Wallet'], [benefits.coupons, 'Discount Coupons']].map(([amount,label]) => <li key={label}><strong>{currency(amount)}</strong><span>{label}</span></li>)}</ul>
         <div className="zp-final-actions"><Link className="zp-button zp-lime" to="/register">Get Started <Icon name="arrow"/></Link><Link className="zp-button zp-final-secondary" to="/membership">Explore Membership <Icon name="arrow"/></Link></div>
         <small className="zp-final-disclosure">{benefits.couponStatus} coupon allocation, subject to business confirmation.<br/>Wallet and coupons are shopping benefits, not withdrawable earnings.</small>
       </div>
@@ -100,36 +100,68 @@ function FinalMembershipCTA() {
   </div></section>;
 }
 
+const HOME_FAQS = [
+  [
+    'What is ZayloPe’s ₹599 Lifetime Membership?',
+    'It is a one-time ₹599 (incl. GST) membership that activates your permanent Affiliate ID, Profit Hub access, ₹599 Shopping Wallet benefit, and Discount Coupons.',
+  ],
+  [
+    'How do referral commissions and payouts work?',
+    'Convert product links or share your referral link from the Profit Hub. Confirmed qualifying orders credit commission to your ZayloPe wallet.',
+  ],
+  [
+    'What is the minimum withdrawal amount?',
+    'Once your confirmed commissions reach ₹100.00 or more, you can withdraw directly to your registered bank account or UPI.',
+  ],
+  [
+    'How do Shopping Wallet and Discount Coupons differ from commissions?',
+    'Shopping Wallet and Discount Coupons are shopping benefits used on eligible Zaylo purchases, whereas referral commissions are withdrawable earnings.',
+  ],
+];
+
+function HomeFAQ() {
+  return <section className="zp-section zp-faq" aria-labelledby="faq-title" data-reveal><div className="zp-shell">
+    <header className="zp-heading"><p className="zp-eyebrow">Frequently Asked Questions</p><h2 id="faq-title">Everything You Need to Know</h2><p>Quick answers about ZayloPe’s ₹599 Lifetime Membership, Discount Coupons, and referral payouts.</p></header>
+    <div className="zp-faq-list">
+      {HOME_FAQS.map(([q, a]) => (
+        <details className="zp-faq-item" key={q}>
+          <summary className="zp-faq-q">{q}<Icon name="arrow" /></summary>
+          <p className="zp-faq-a">{a}</p>
+        </details>
+      ))}
+    </div>
+  </div></section>;
+}
+
 export default function Home() {
   const root = useRef(null);
   useViewportObserver(root, { selector: '[data-reveal]', threshold: 0.18 });
   return <main className="zp-home" id="main-content" ref={root}>
     <section className="zp-hero" aria-labelledby="hero-title" data-reveal><div className="zp-shell zp-hero-grid">
-      <div className="zp-hero-copy"><p className="zp-eyebrow"><span/>One Membership. More Possibilities.</p>
+      <div className="zp-hero-copy"><p className="zp-eyebrow"><span className="zp-eyebrow-badge" aria-hidden="true"><Icon name="sparkles"/></span>One Membership. More Possibilities.</p>
         <h1 id="hero-title">Shop Smart.<br/><em>Share Savings.</em><br/>Earn Rewards.</h1>
         <p className="zp-lead">Explore ZayloPe’s {currency(benefits.fee)} membership model, with intended shopping wallet benefits, eligible coupon sharing and commissions on qualifying purchases.</p>
         <div className="zp-actions"><Link className="zp-button zp-primary" to="/register">Get Started <Icon name="arrow"/></Link><Link className="zp-button zp-secondary" to="/how-it-works">How It Works <Icon name="arrow"/></Link></div>
-        <p className="zp-eligibility"><Icon name="check"/><span>Registration &amp; applicable verification required.<br />Membership activation and affiliate features are planned.</span></p>
+        <p className="zp-eligibility"><span className="zp-eligibility-badge" aria-hidden="true"><Icon name="shield"/></span><span>Registration &amp; applicable verification required.<br />Instant Affiliate ID &amp; Profit Hub access after verification and payment.</span></p>
       </div><HeroMembershipVisual/>
     </div></section>
     <section className="zp-section zp-benefits" aria-labelledby="benefits-title" data-reveal><div className="zp-shell">
-      <header className="zp-heading"><p className="zp-eyebrow">Membership at a Glance</p><h2 id="benefits-title">One Membership. More Benefits.</h2><p>Unlock shopping, sharing and earning opportunities with a {currency(benefits.fee)} membership.</p></header>
+      <header className="zp-heading"><p className="zp-eyebrow">Membership at a Glance</p><h2 id="benefits-title">One Membership. More Benefits.</h2><p>Unlock shopping, sharing and earning opportunities with a {currency(benefits.fee)} Lifetime Membership.</p></header>
       <div className="zp-benefit-grid">{[
         ['wallet', currency(benefits.wallet), 'Shopping Wallet', 'Shop eligible Zaylo products with your membership wallet.', 'Shop smarter.'],
-        ['ticket', currency(benefits.coupons), 'Coupon Benefits', 'Share eligible coupons with friends and family.', 'Share savings.'],
+        ['ticket', currency(benefits.coupons), 'Discount Coupons', 'Share eligible discount coupons with friends and family.', 'Share savings.'],
         ['growth', 'Earn', 'Referral Commissions', 'Earn commissions on qualifying referred purchases.', 'Grow your earnings.'],
       ].map(([kind, value, title, copy, label]) => <div className="zp-benefit-reveal" key={kind}><article className="zp-benefit">
         <BenefitArtwork kind={kind}/>
-        <div className="zp-benefit-value-row"><strong className="zp-benefit-value">{value}</strong>{kind === 'ticket' && <span className="zp-benefit-provisional">{benefits.couponStatus} allocation</span>}</div>
-        <h3>{title}</h3><p>{copy}</p>
-        {kind === 'ticket' && <small className="zp-benefit-confirmation">Subject to business confirmation.</small>}
+        <div className="zp-benefit-value-row"><strong className="zp-benefit-value">{value}</strong>{kind === 'ticket' && <span className="zp-benefit-provisional">Coupon Benefits</span>}</div>
+        <h3 className="zp-benefit-heading"><span className="zp-benefit-chip" aria-hidden="true"><Icon name={kind}/></span><span>{title}</span></h3><p>{copy}</p>
         <span className="zp-benefit-support"><Icon name="check"/>{label}</span>
       </article></div>)}</div>
       <div className="zp-benefits-footer"><Link className="zp-button zp-primary" to="/membership">Explore Membership <Icon name="arrow"/></Link>
-        <p className="zp-footnote">Wallet benefits and coupons are shopping benefits, not withdrawable commission income.</p>
+        <p className="zp-footnote">Wallet benefits and coupons are shopping benefits, subject to business confirmation, not withdrawable commission income.</p>
       </div>
     </div></section>
-    <HowItWorks/><EarningsCalculator/><HowToEarn/>
+    <HowItWorks/><EarningsCalculator/><HowToEarn/><HomeFAQ/>
     <FinalMembershipCTA/>
   </main>;
 }
